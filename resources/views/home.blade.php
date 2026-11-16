@@ -2,7 +2,7 @@
 <html lang="en">
 
 <head>
-    <title>UniClub - Free eCommerce T-Shirt Store HTML Website Template</title>
+    <title>Grosir kaos polos - Joymaker</title>
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -251,7 +251,7 @@
                     <div class="d-none d-lg-flex align-items-end">
                         <ul class="d-flex justify-content-end list-unstyled m-0">
                             <li>
-                                <a href="#" class="mx-3">
+                                <a href="{{ auth()->check() ? route('pelanggan.profile') : route('login', 'pelanggan') }}" class="mx-3" aria-label="Akun pelanggan">
                                     <iconify-icon icon="healthicons:person" class="fs-4"></iconify-icon>
                                 </a>
                             </li>
@@ -290,7 +290,7 @@
             <div class="d-flex  align-items-end mt-3">
                 <ul class="d-flex justify-content-end list-unstyled m-0">
                     <li>
-                        <a href="#" class="me-4">
+                        <a href="{{ auth()->check() ? route('pelanggan.profile') : route('login', 'pelanggan') }}" class="me-4" aria-label="Akun pelanggan">
                             <iconify-icon icon="healthicons:person" class="fs-4 me-2"></iconify-icon>
                         </a>
                     </li>
