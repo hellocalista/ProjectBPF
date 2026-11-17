@@ -1312,3 +1312,84 @@ a.btn-wishlist {
         flex-direction: column;
     }
 }
+
+
+.customer-auth-card form {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    margin-top: 25px;
+}
+
+.customer-auth-card form label {
+    display: block;
+    margin-bottom: 8px;
+    color: #222;
+    font-family: 'Jost', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.customer-auth-card form input {
+    display: block;
+    width: 100%;
+    height: 48px;
+    padding: 0 15px;
+    margin-bottom: 18px;
+    background-color: #fff;
+    border: 1px solid #dcdcdc;
+    border-radius: 5px;
+    outline: none;
+    color: #222;
+    font-family: 'Jost', sans-serif;
+    font-size: 14px;
+    box-sizing: border-box;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.customer-auth-card form input:focus {
+    border-color: #222;
+    box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.08);
+}
+
+.customer-auth-card form input::placeholder {
+    color: #aaa;
+}
+
+.customer-auth-card form .customer-auth-submit {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    min-height: 50px;
+    padding: 0 20px;
+    margin-top: 8px;
+    background: #111;
+    border: 1px solid #111;
+    border-radius: 5px;
+    color: #fff;
+    font-family: 'Jost', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.customer-auth-card form .customer-auth-submit:hover {
+    background: #333;
+    border-color: #333;
+}
+
+.customer-auth-card form .customer-auth-submit span {
+    font-size: 20px;
+}
+
+.customer-auth-card form input:focus-visible {
+    outline: none;
+}
+
+@media (max-width: 576px) {
+    .customer-auth-card form input {
+        height: 46px;
+    }
+}
