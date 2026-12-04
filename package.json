@@ -15,5 +15,13 @@
     },
     "optionalDependencies": {
         "@laravel/multiplex": "^0.4.1"
+    },
+    "dependencies": {
+        "apexcharts": "^8.8.2",
+        "chart.js": "^4.6.1",
+        "choices.js": "^11.2.4",
+        "jsvectormap": "^1.7.0",
+        "simplebar": "^6.3.3",
+        "swiper": "^14.4.0"
     }
 }
