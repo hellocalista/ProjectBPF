@@ -17,6 +17,8 @@ return new class extends Migration
             $table->string('email')->unique();
             $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
+            //menambahkan pilihan role: admin, pelanggan, penjual, pabrik
+            $table->string('role')->default('pelanggan'); 
             $table->rememberToken();
             $table->timestamps();
         });
