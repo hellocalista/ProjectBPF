@@ -1,0 +1,331 @@
+body.joymaker-workspace {
+    --ds-primary: #000000;
+    --ds-primary-rgb: 0, 0, 0;
+    --ds-primary-lighter: #F5F4F4;
+    --ds-primary-light: #D3D4D5;
+    --ds-primary-dark: #565656;
+    --ds-primary-darker: #000000;
+    --ds-gray-100: #F5F4F4;
+    --ds-gray-200: #DDDDDD;
+    --ds-gray-300: #D3D4D5;
+    --ds-gray-400: #979797;
+    --ds-gray-500: #979797;
+    --ds-gray-600: #6A6A6A;
+    --ds-gray-700: #565656;
+    --ds-body-bg: #F8F9FA;
+    --ds-body-bg-rgb: 248, 249, 250;
+    --ds-navbar-bg: #FFFFFF;
+    --ds-card-bg: #FFFFFF;
+    --ds-border-color: #DDDDDD;
+    --ds-primary-text-emphasis: #000000;
+    --ds-primary-bg-subtle: #F5F4F4;
+    --ds-primary-border-subtle: #D3D4D5;
+    background: #F8F9FA;
+    color: #000000;
+}
+
+body.joymaker-workspace #miniSidebar {
+    background: #FFFFFF !important;
+    border-right: 1px solid #DDDDDD !important;
+    box-shadow: none;
+}
+
+body.joymaker-workspace #miniSidebar .brand-logo {
+    background: #FFFFFF;
+    border-bottom: 1px solid #F5F4F4;
+}
+
+body.joymaker-workspace #miniSidebar .site-logo-text {
+    color: #000000;
+    font-size: 17px !important;
+    letter-spacing: -.4px;
+}
+
+body.joymaker-workspace #miniSidebar .nav-link {
+    color: #6A6A6A !important;
+    border-radius: 8px;
+    margin: 4px 10px !important;
+    padding: 11px 13px !important;
+    transition: background .18s ease, color .18s ease;
+}
+
+body.joymaker-workspace #miniSidebar .nav-link:hover,
+body.joymaker-workspace #miniSidebar .nav-link.active {
+    background: #F5F4F4 !important;
+    color: #000000 !important;
+}
+
+body.joymaker-workspace #miniSidebar .nav-link.active {
+    font-weight: 700;
+}
+
+body.joymaker-workspace #miniSidebar .nav-link .nav-icon,
+body.joymaker-workspace #miniSidebar .nav-link i {
+    color: inherit !important;
+}
+
+body.joymaker-workspace .navbar-glass {
+    background: #FFFFFF !important;
+    border-bottom: 1px solid #DDDDDD !important;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.025);
+    min-height: 70px;
+}
+
+body.joymaker-workspace .navbar-glass .text-secondary,
+body.joymaker-workspace .navbar-glass small {
+    color: #6A6A6A !important;
+}
+
+body.joymaker-workspace #content {
+    color: #000000;
+}
+
+body.joymaker-workspace .custom-container {
+    width: min(100%, 1480px);
+    max-width: 1480px;
+    margin: 0 auto;
+    padding-left: 28px;
+    padding-right: 28px;
+}
+
+body.joymaker-workspace #content h1,
+body.joymaker-workspace #content h2,
+body.joymaker-workspace #content h3,
+body.joymaker-workspace #content h4,
+body.joymaker-workspace #content h5 {
+    color: #000000;
+    font-weight: 700;
+    letter-spacing: -.025em;
+}
+
+body.joymaker-workspace #content h2 {
+    font-size: clamp(23px, 2.2vw, 29px);
+}
+
+body.joymaker-workspace #content p {
+    line-height: 1.65;
+}
+
+body.joymaker-workspace .card,
+body.joymaker-workspace .card-lg {
+    background: #FFFFFF;
+    border: 1px solid #DDDDDD;
+    border-radius: 12px;
+    box-shadow: 0 3px 14px rgba(0, 0, 0, 0.035);
+}
+
+body.joymaker-workspace .card-header {
+    background: #FFFFFF;
+    border-bottom: 1px solid #F5F4F4;
+    padding: 18px 20px;
+}
+
+body.joymaker-workspace .card-body {
+    padding: 20px;
+}
+
+body.joymaker-workspace .table {
+    color: #000000;
+    margin-bottom: 0;
+}
+
+body.joymaker-workspace .table thead th {
+    background: #F5F4F4;
+    color: #565656;
+    border-bottom: 1px solid #DDDDDD;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .45px;
+    padding: 14px 16px;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+body.joymaker-workspace .table tbody td {
+    color: #565656;
+    border-color: #DDDDDD;
+    font-size: 13px;
+    padding: 14px 16px;
+    vertical-align: middle;
+}
+
+body.joymaker-workspace .table tbody tr:hover > * {
+    background: #F8F9FA;
+}
+
+body.joymaker-workspace .form-label {
+    color: #565656;
+    font-size: 13px;
+    font-weight: 650;
+    margin-bottom: 7px;
+}
+
+body.joymaker-workspace .form-control,
+body.joymaker-workspace .form-select {
+    min-height: 42px;
+    border: 1px solid #D3D4D5;
+    border-radius: 8px;
+    background-color: #FFFFFF;
+    color: #000000;
+    box-shadow: none;
+    font-size: 14px;
+}
+
+body.joymaker-workspace textarea.form-control {
+    min-height: 100px;
+}
+
+body.joymaker-workspace .form-control:focus,
+body.joymaker-workspace .form-select:focus {
+    border-color: #565656;
+    box-shadow: 0 0 0 3px rgba(86, 86, 86, .12);
+}
+
+body.joymaker-workspace .btn {
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 650;
+    padding: 9px 15px;
+}
+
+body.joymaker-workspace .btn-primary,
+body.joymaker-workspace .btn-dark {
+    background: #000000 !important;
+    border-color: #000000 !important;
+    color: #FFFFFF !important;
+}
+
+body.joymaker-workspace .btn-primary:hover,
+body.joymaker-workspace .btn-dark:hover {
+    background: #565656 !important;
+    border-color: #565656 !important;
+    color: #FFFFFF !important;
+}
+
+body.joymaker-workspace .btn-outline-primary,
+body.joymaker-workspace .btn-outline-dark,
+body.joymaker-workspace .btn-outline-secondary {
+    background: #FFFFFF !important;
+    border-color: #D3D4D5 !important;
+    color: #565656 !important;
+}
+
+body.joymaker-workspace .btn-outline-primary:hover,
+body.joymaker-workspace .btn-outline-dark:hover,
+body.joymaker-workspace .btn-outline-secondary:hover {
+    background: #F5F4F4 !important;
+    border-color: #565656 !important;
+    color: #000000 !important;
+}
+
+body.joymaker-workspace .badge {
+    background: #F5F4F4 !important;
+    border: 1px solid #D3D4D5;
+    color: #565656 !important;
+    font-weight: 650;
+}
+
+body.joymaker-workspace .alert {
+    background: #FFFFFF;
+    border: 1px solid #DDDDDD;
+    border-radius: 9px;
+    color: #565656;
+}
+
+body.joymaker-workspace .text-primary,
+body.joymaker-workspace a:not(.btn):not(.dropdown-item) {
+    color: #000000;
+}
+
+body.joymaker-workspace a:not(.btn):not(.dropdown-item):hover {
+    color: #565656;
+}
+
+body.joymaker-workspace .pagination .page-link {
+    border-color: #DDDDDD;
+    color: #565656;
+    background: #FFFFFF;
+}
+
+body.joymaker-workspace .pagination .page-item.active .page-link {
+    background: #000000;
+    border-color: #000000;
+    color: #FFFFFF;
+}
+
+body.joymaker-workspace .offcanvasNav {
+    background: #FFFFFF;
+}
+
+body.joymaker-workspace .offcanvasNav .nav-link {
+    border-radius: 8px;
+    color: #565656;
+}
+
+body.joymaker-workspace .offcanvasNav .nav-link.active,
+body.joymaker-workspace .offcanvasNav .nav-link:hover {
+    background: #F5F4F4;
+    color: #000000;
+}
+
+@media (max-width: 990px) {
+    body.joymaker-workspace .custom-container {
+        padding-left: 18px;
+        padding-right: 18px;
+    }
+}
+
+@media (max-width: 575.98px) {
+    body.joymaker-workspace #content {
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+
+    body.joymaker-workspace .custom-container {
+        padding-left: 8px;
+        padding-right: 8px;
+    }
+
+    body.joymaker-workspace .card-body {
+        padding: 16px;
+    }
+}
+
+body.joymaker-workspace .text-success,
+body.joymaker-workspace .text-danger,
+body.joymaker-workspace .text-warning,
+body.joymaker-workspace .text-info {
+    color: #565656 !important;
+}
+
+body.joymaker-workspace .bg-success,
+body.joymaker-workspace .bg-danger,
+body.joymaker-workspace .bg-warning,
+body.joymaker-workspace .bg-info {
+    background: #F5F4F4 !important;
+    color: #565656 !important;
+}
+
+body.joymaker-workspace .custom-container > .mb-4:first-child,
+body.joymaker-workspace .custom-container > .d-flex:first-child {
+    margin-bottom: 26px !important;
+}
+
+body.joymaker-workspace .custom-container > .mb-4:first-child p,
+body.joymaker-workspace .custom-container > .d-flex:first-child p {
+    max-width: 720px;
+    color: #6A6A6A !important;
+}
+
+body.joymaker-workspace .table-responsive {
+    border-radius: 10px;
+}
+
+body.joymaker-workspace .variation-row {
+    padding: 14px;
+    margin-left: 0;
+    margin-right: 0;
+    border: 1px solid #DDDDDD;
+    border-radius: 9px;
+    background: #F8F9FA;
+}
