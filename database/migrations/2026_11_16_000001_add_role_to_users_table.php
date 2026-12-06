@@ -13,6 +13,7 @@ return new class extends Migration
                 $table->string('role', 30)->nullable()->index();
             });
         }
+        \Illuminate\Support\Facades\DB::table('users')->whereNull('role')->update(['role' => 'pelanggan']);
     }
 
     public function down(): void

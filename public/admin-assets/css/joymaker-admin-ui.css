@@ -1,0 +1,310 @@
+body.joymaker-admin {
+    --bs-body-bg: #F8F9FA;
+    --brand-forest-dark: #000000;
+    --brand-forest-medium: #000000;
+    --brand-forest-light: #565656;
+    --brand-lime: #D3D4D5;
+    --brand-lime-hover: #DDDDDD;
+    --brand-lime-translucent: rgba(0, 0, 0, 0.08);
+    --text-main: #000000;
+    --text-muted-green: #6A6A6A;
+    --text-sidebar-muted: #D3D4D5;
+    --card-background: #FFFFFF;
+    --border-light: #DDDDDD;
+    --border-dark-green: #565656;
+    --sys-green: #565656;
+    --sys-green-bg: #F5F4F4;
+    --sys-red: #565656;
+    --sys-red-bg: #F5F4F4;
+    --sys-orange: #6A6A6A;
+    --sys-orange-bg: #F5F4F4;
+    background: #F8F9FA;
+    color: #000000;
+}
+
+body.joymaker-admin .sidebar-wrapper {
+    background: #000000;
+    border-right: 1px solid #565656;
+}
+
+body.joymaker-admin .sidebar-brand,
+body.joymaker-admin .sidebar-brand:hover,
+body.joymaker-admin .sidebar-profile {
+    color: #FFFFFF;
+}
+
+body.joymaker-admin .sidebar-brand i,
+body.joymaker-admin .sidebar-brand:hover i,
+body.joymaker-admin .sidebar-menu-link.active i {
+    color: #FFFFFF;
+}
+
+body.joymaker-admin .sidebar-menu-link {
+    color: #D3D4D5;
+}
+
+body.joymaker-admin .sidebar-menu-link:hover,
+body.joymaker-admin .sidebar-menu-link.active {
+    background: #565656;
+    color: #FFFFFF;
+}
+
+body.joymaker-admin .sidebar-menu-link.active::before {
+    background: #FFFFFF;
+}
+
+body.joymaker-admin .sidebar-menu-badge {
+    background: #DDDDDD;
+    color: #000000;
+}
+
+body.joymaker-admin .sidebar-profile {
+    background: #565656;
+    border-color: #6A6A6A;
+}
+
+body.joymaker-admin .sidebar-profile-email {
+    color: #DDDDDD;
+}
+
+body.joymaker-admin .main-wrapper {
+    background: #F8F9FA;
+}
+
+body.joymaker-admin .navbar-custom {
+    background: #FFFFFF;
+    border-bottom: 1px solid #DDDDDD;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, .025);
+    backdrop-filter: none;
+}
+
+body.joymaker-admin .btn-quick-action,
+body.joymaker-admin .btn-quick-action:hover,
+body.joymaker-admin .btn-desktop-toggle:hover {
+    background: #000000;
+    border-color: #000000;
+    color: #FFFFFF;
+}
+
+body.joymaker-admin .navbar-search-wrapper {
+    background: #F8F9FA;
+    border: 1px solid #DDDDDD;
+    border-radius: 8px;
+}
+
+body.joymaker-admin .navbar-search-input {
+    color: #000000;
+    background: transparent;
+}
+
+body.joymaker-admin .navbar-search-input::placeholder {
+    color: #979797;
+}
+
+body.joymaker-admin .navbar-search-btn,
+body.joymaker-admin .navbar-action-btn,
+body.joymaker-admin .navbar-profile-btn {
+    color: #565656;
+}
+
+body.joymaker-admin .navbar-action-btn:hover,
+body.joymaker-admin .navbar-profile-btn:hover {
+    background: #F5F4F4;
+    color: #000000;
+}
+
+body.joymaker-admin .page-title,
+body.joymaker-admin .card-title,
+body.joymaker-admin .card-title,
+body.joymaker-admin h1,
+body.joymaker-admin h2,
+body.joymaker-admin h3,
+body.joymaker-admin h4,
+body.joymaker-admin h5 {
+    color: #000000;
+}
+
+body.joymaker-admin .page-subtitle,
+body.joymaker-admin .text-muted,
+body.joymaker-admin .text-secondary {
+    color: #6A6A6A !important;
+}
+
+body.joymaker-admin .card {
+    background: #FFFFFF;
+    border: 1px solid #DDDDDD;
+    border-radius: 12px;
+    box-shadow: 0 3px 14px rgba(0, 0, 0, .035);
+}
+
+body.joymaker-admin .card-header {
+    border-bottom: 1px solid #F5F4F4;
+}
+
+body.joymaker-admin .table {
+    color: #000000;
+}
+
+body.joymaker-admin .table thead th {
+    background: #F5F4F4;
+    border-color: #DDDDDD;
+    color: #565656;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .45px;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+body.joymaker-admin .table tbody td {
+    border-color: #DDDDDD;
+    color: #565656;
+    font-size: 13px;
+}
+
+body.joymaker-admin .table tbody tr:hover > * {
+    background: #F8F9FA;
+}
+
+body.joymaker-admin .form-control,
+body.joymaker-admin .form-select {
+    min-height: 42px;
+    border: 1px solid #D3D4D5;
+    border-radius: 8px;
+    color: #000000;
+    background: #FFFFFF;
+    box-shadow: none;
+}
+
+body.joymaker-admin .form-control:focus,
+body.joymaker-admin .form-select:focus {
+    border-color: #565656;
+    box-shadow: 0 0 0 3px rgba(86, 86, 86, .12);
+}
+
+body.joymaker-admin .btn {
+    border-radius: 8px;
+    font-weight: 650;
+}
+
+body.joymaker-admin .btn-primary,
+body.joymaker-admin .btn-success,
+body.joymaker-admin .btn-dark {
+    background: #000000 !important;
+    border-color: #000000 !important;
+    color: #FFFFFF !important;
+}
+
+body.joymaker-admin .btn-primary:hover,
+body.joymaker-admin .btn-success:hover,
+body.joymaker-admin .btn-dark:hover {
+    background: #565656 !important;
+    border-color: #565656 !important;
+}
+
+body.joymaker-admin .btn-warning,
+body.joymaker-admin .btn-light {
+    background: #F5F4F4 !important;
+    border-color: #D3D4D5 !important;
+    color: #000000 !important;
+}
+
+body.joymaker-admin .btn-warning:hover,
+body.joymaker-admin .btn-light:hover {
+    background: #DDDDDD !important;
+    border-color: #979797 !important;
+}
+
+body.joymaker-admin .btn-danger,
+body.joymaker-admin .btn-outline-danger {
+    background: #565656 !important;
+    border-color: #565656 !important;
+    color: #FFFFFF !important;
+}
+
+body.joymaker-admin .btn-danger:hover,
+body.joymaker-admin .btn-outline-danger:hover {
+    background: #000000 !important;
+    border-color: #000000 !important;
+}
+
+body.joymaker-admin .badge,
+body.joymaker-admin .alert {
+    background: #F5F4F4 !important;
+    border: 1px solid #D3D4D5;
+    color: #565656 !important;
+}
+
+body.joymaker-admin .dropdown-menu {
+    border: 1px solid #DDDDDD;
+    border-radius: 10px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, .08);
+}
+
+body.joymaker-admin .dropdown-item:hover,
+body.joymaker-admin .dropdown-item:focus {
+    background: #F5F4F4;
+    color: #000000;
+}
+
+body.joymaker-admin .footer-custom {
+    border-top-color: #DDDDDD;
+    color: #6A6A6A;
+}
+
+body.joymaker-admin .footer-logo,
+body.joymaker-admin .footer-logo i,
+body.joymaker-admin .footer-link:hover {
+    color: #000000;
+}
+
+body.joymaker-admin .pagination .page-link {
+    background: #FFFFFF;
+    border-color: #DDDDDD;
+    color: #565656;
+}
+
+body.joymaker-admin .pagination .page-item.active .page-link {
+    background: #000000;
+    border-color: #000000;
+    color: #FFFFFF;
+}
+
+@media (max-width: 991.98px) {
+    body.joymaker-admin .main-wrapper {
+        padding-left: 1.25rem;
+        padding-right: 1.25rem;
+    }
+
+    body.joymaker-admin .navbar-custom {
+        grid-template-columns: 1fr auto !important;
+        padding-left: 1.25rem;
+        padding-right: 1.25rem;
+    }
+}
+
+body.joymaker-admin .text-success,
+body.joymaker-admin .text-danger,
+body.joymaker-admin .text-warning,
+body.joymaker-admin .text-info {
+    color: #565656 !important;
+}
+
+body.joymaker-admin .bg-success,
+body.joymaker-admin .bg-danger,
+body.joymaker-admin .bg-warning,
+body.joymaker-admin .bg-info {
+    background: #F5F4F4 !important;
+    color: #565656 !important;
+}
+
+body.joymaker-admin .apexcharts-legend-text,
+body.joymaker-admin .apexcharts-text {
+    fill: #6A6A6A;
+    color: #6A6A6A;
+}
+
+body.joymaker-admin .apexcharts-bar-area,
+body.joymaker-admin .apexcharts-pie-area {
+    filter: grayscale(1);
+}

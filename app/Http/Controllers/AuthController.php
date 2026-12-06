@@ -12,12 +12,12 @@ class AuthController extends Controller
 {
     public function showLogin(?string $role = null)
     {
-        return view('auth.login', ['role' => $role ?: 'pelanggan']);
+        return view('auth.login');
     }
 
     public function showRegister()
     {
-        return view('auth.register', ['role' => 'pelanggan']);
+        return view('auth.register');
     }
 
     public function register(Request $request)
@@ -28,12 +28,12 @@ class AuthController extends Controller
             'password' => ['required', 'string', 'min:8', 'confirmed'],
         ]);
 
-        $user = new User();
-        $user->name = $data['name'];
-        $user->email = $data['email'];
-        $user->password = Hash::make($data['password']);
-        $user->role = 'pelanggan';
-        $user->save();
+        $user = User::create([
+            'name' => $data['name'],
+            'email' => $data['email'],
+            'password' => Hash::make($data['password']),
+            'role' => 'pelanggan',
+        ]);
 
         Auth::login($user);
         $request->session()->regenerate();
@@ -48,37 +48,30 @@ class AuthController extends Controller
             'password' => ['required', 'string'],
         ]);
 
-        $credentials = ['email' => $data['email'], 'password' => $data['password']];
-
-        if (!Auth::attempt($credentials, $request->boolean('remember'))) {
+        if (!Auth::attempt($data, $request->boolean('remember'))) {
             throw ValidationException::withMessages([
                 'email' => 'Email atau password yang dimasukkan tidak sesuai.',
             ]);
         }
 
         $request->session()->regenerate();
-        $user = Auth::user();
-        $requestedRole = $request->input('role', 'pelanggan');
+        $user = $request->user();
 
-        if ($user->role !== $requestedRole) {
-            Auth::logout();
-            $request->session()->invalidate();
-            $request->session()->regenerateToken();
-
-            return back()->withErrors([
-                'email' => 'Jenis akun tidak sesuai dengan akun ini.',
-            ])->onlyInput('email');
-        }
-
-        return redirect()->intended(route('home'))->with('success', 'Berhasil masuk.');
+        return match ($user->role) {
+            'admin' => redirect()->route('admin.dashboard'),
+            'pabrik' => redirect()->route('pabrik.dashboard'),
+            'penjual' => redirect()->route('penjual.dashboard'),
+            default => redirect()->route('home'),
+        };
     }
 
     public function logout(Request $request)
     {
         Auth::logout();
+        $request->session()->forget('keranjang');
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 
-        return redirect()->route('home')->with('success', 'Anda berhasil keluar.');
+        return redirect()->route('login')->with('success', 'Anda berhasil keluar.');
     }
 }

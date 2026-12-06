@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Masuk - UniClub</title>
+    <title>Masuk - JOYMAKER KAOS POLOS</title>
 
     <link rel="stylesheet" href="{{ asset('icomoon/icomoon.css') }}">
     <link rel="stylesheet" href="{{ asset('css/normalize.css') }}">
@@ -67,7 +67,6 @@
                 <form method="POST" action="{{ route('login.post') }}">
                     @csrf
 
-                    <input type="hidden" name="role" value="{{ $role ?? 'pelanggan' }}">
 
                     <div class="customer-auth-field">
                         <label for="email">Alamat Email</label>

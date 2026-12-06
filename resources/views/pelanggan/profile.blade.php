@@ -1,9 +1,9 @@
 @extends('layouts.AppDashboard')
 
-@section('title', 'Profil Saya - UniClub')
+@section('title', 'Profil Saya - JOYMAKER KAOS POLOS')
 
 @section('content')
-<section class="container padding-large customer-profile">
+<section class="container padding-large joymaker-customer-page customer-profile">
 
     <div class="profile-navigation">
         <a href="{{ route('home') }}"
@@ -34,7 +34,7 @@
             </div>
             <div>
                 <h3>{{ $user->name }}</h3>
-                <span>Pelanggan UniClub</span>
+                <span>Pelanggan JOYMAKER KAOS POLOS</span>
             </div>
         </div>
 

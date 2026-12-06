@@ -1,0 +1,852 @@
+:root {
+    --jm-white: #FFFFFF;
+    --jm-background: #F8F9FA;
+    --jm-soft: #F5F4F4;
+    --jm-border: #DDDDDD;
+    --jm-border-strong: #D3D4D5;
+    --jm-muted: #979797;
+    --jm-secondary: #6A6A6A;
+    --jm-secondary-strong: #565656;
+    --jm-black: #000000;
+}
+
+.joymaker-customer-page,
+.customer-profile {
+    color: var(--jm-black);
+    background: var(--jm-background);
+    padding-top: 42px !important;
+    padding-bottom: 64px !important;
+}
+
+.joymaker-customer-page h1,
+.joymaker-customer-page h2,
+.joymaker-customer-page h3,
+.joymaker-customer-page h4,
+.joymaker-customer-page h5,
+.customer-profile h1,
+.customer-profile h2,
+.customer-profile h3,
+.customer-profile h4,
+.customer-profile h5 {
+    color: var(--jm-black);
+    letter-spacing: -0.025em;
+}
+
+.joymaker-customer-page .text-secondary,
+.customer-profile .text-secondary {
+    color: var(--jm-secondary) !important;
+}
+
+.customer-page-heading {
+    margin-bottom: 26px;
+}
+
+.customer-page-heading .eyebrow,
+.customer-profile-heading span {
+    display: inline-block;
+    color: var(--jm-muted);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+}
+
+.customer-page-heading h1,
+.customer-profile-heading h1 {
+    color: var(--jm-black);
+    font-size: clamp(27px, 3vw, 36px);
+    font-weight: 700 !important;
+    letter-spacing: -1.2px;
+    margin: 0 0 8px;
+    text-transform: none !important;
+}
+
+.customer-page-heading p,
+.customer-profile-heading p {
+    color: var(--jm-secondary);
+    font-size: 14px;
+    margin: 0;
+    line-height: 1.7;
+}
+
+.joymaker-customer-page .alert,
+.customer-profile .alert {
+    border: 1px solid var(--jm-border);
+    border-radius: 10px;
+    background: var(--jm-white);
+    color: var(--jm-secondary-strong);
+    padding: 13px 16px;
+}
+
+.joymaker-customer-page .alert-success,
+.joymaker-customer-page .alert-warning,
+.joymaker-customer-page .alert-danger,
+.customer-profile .alert-success,
+.customer-profile .alert-warning,
+.customer-profile .alert-danger {
+    background: var(--jm-soft);
+    border-color: var(--jm-border-strong);
+    color: var(--jm-secondary-strong);
+}
+
+.customer-catalog .customer-filter-panel {
+    background: var(--jm-white);
+    border: 1px solid var(--jm-border) !important;
+    border-radius: 14px !important;
+    padding: 22px !important;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.035);
+    margin-bottom: 30px !important;
+}
+
+.customer-catalog .form-label,
+.customer-checkout .form-label,
+.customer-profile .form-label {
+    color: var(--jm-secondary-strong);
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.customer-catalog .form-control,
+.customer-catalog .form-select,
+.customer-checkout .form-control,
+.customer-checkout .form-select,
+.customer-profile .form-control {
+    min-height: 44px;
+    border: 1px solid var(--jm-border-strong);
+    border-radius: 8px;
+    background-color: var(--jm-white);
+    color: var(--jm-black);
+    font-size: 14px;
+    box-shadow: none;
+}
+
+.customer-catalog .form-control:focus,
+.customer-catalog .form-select:focus,
+.customer-checkout .form-control:focus,
+.customer-checkout .form-select:focus,
+.customer-profile .form-control:focus {
+    border-color: var(--jm-secondary-strong);
+    box-shadow: 0 0 0 3px rgba(86, 86, 86, 0.12);
+}
+
+.customer-catalog .btn,
+.customer-cart .btn,
+.customer-checkout .btn,
+.customer-product-detail .btn,
+.customer-orders .btn {
+    min-height: 40px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 10px 16px;
+    transition: background-color .18s ease, border-color .18s ease, color .18s ease;
+}
+
+.joymaker-customer-page .btn-dark,
+.customer-profile .customer-edit-button,
+.customer-profile .customer-save-button {
+    background: var(--jm-black);
+    border: 1px solid var(--jm-black);
+    color: var(--jm-white);
+}
+
+.joymaker-customer-page .btn-dark:hover,
+.customer-profile .customer-edit-button:hover,
+.customer-profile .customer-save-button:hover {
+    background: var(--jm-secondary-strong);
+    border-color: var(--jm-secondary-strong);
+    color: var(--jm-white);
+}
+
+.joymaker-customer-page .btn-outline-dark,
+.joymaker-customer-page .btn-outline-secondary,
+.customer-profile .customer-cancel-button {
+    background: var(--jm-white);
+    border: 1px solid var(--jm-border-strong);
+    color: var(--jm-secondary-strong);
+}
+
+.joymaker-customer-page .btn-outline-dark:hover,
+.joymaker-customer-page .btn-outline-secondary:hover,
+.customer-profile .customer-cancel-button:hover {
+    background: var(--jm-soft);
+    border-color: var(--jm-secondary-strong);
+    color: var(--jm-black);
+}
+
+.customer-product-card {
+    height: 100%;
+    overflow: hidden;
+    background: var(--jm-white);
+    border: 1px solid var(--jm-border) !important;
+    border-radius: 12px !important;
+    box-shadow: 0 3px 14px rgba(0, 0, 0, 0.035);
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.customer-product-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.075);
+}
+
+.customer-product-image {
+    display: block;
+    width: 100%;
+    height: 270px;
+    object-fit: cover;
+    background: var(--jm-soft);
+}
+
+.customer-product-card-body {
+    padding: 17px;
+}
+
+.customer-product-card-body .product-material {
+    color: var(--jm-muted);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .45px;
+    text-transform: uppercase;
+    margin-bottom: 7px;
+}
+
+.customer-product-card-body h5 {
+    min-height: 42px;
+    color: var(--jm-black);
+    font-size: 15px;
+    font-weight: 650;
+    line-height: 1.4;
+}
+
+.customer-product-card-body .product-price {
+    color: var(--jm-black);
+    font-size: 17px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.customer-product-card-body .product-meta {
+    color: var(--jm-secondary);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.customer-product-card-body .btn {
+    width: 100%;
+    margin-top: 14px;
+}
+
+.customer-empty-state {
+    background: var(--jm-white);
+    border: 1px dashed var(--jm-border-strong);
+    border-radius: 12px;
+    padding: 54px 20px;
+    text-align: center;
+}
+
+.customer-empty-state .empty-icon {
+    width: 58px;
+    height: 58px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--jm-soft);
+    border-radius: 50%;
+    color: var(--jm-secondary-strong);
+    font-size: 25px;
+    margin-bottom: 15px;
+}
+
+.customer-cart .customer-cart-table,
+.customer-orders .customer-orders-table,
+.customer-product-detail .customer-detail-panel,
+.customer-checkout .customer-form-card,
+.customer-checkout .customer-summary-card {
+    background: var(--jm-white);
+    border: 1px solid var(--jm-border) !important;
+    border-radius: 12px !important;
+    box-shadow: 0 3px 14px rgba(0, 0, 0, 0.035);
+}
+
+.customer-cart .table,
+.customer-orders .table,
+.customer-product-detail .table {
+    color: var(--jm-black);
+    margin-bottom: 0;
+}
+
+.customer-cart .table thead th,
+.customer-orders .table thead th,
+.customer-product-detail .table thead th {
+    background: var(--jm-soft);
+    border-bottom: 1px solid var(--jm-border);
+    color: var(--jm-secondary-strong);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .45px;
+    padding: 14px 16px;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.customer-cart .table td,
+.customer-orders .table td,
+.customer-product-detail .table td {
+    border-color: var(--jm-border);
+    color: var(--jm-secondary-strong);
+    font-size: 13px;
+    padding: 16px;
+    vertical-align: middle;
+}
+
+.customer-cart .cart-product-name {
+    color: var(--jm-black);
+    font-size: 14px;
+    font-weight: 650;
+}
+
+.customer-cart .cart-product-image {
+    width: 68px !important;
+    height: 78px !important;
+    object-fit: cover;
+    background: var(--jm-soft);
+    border: 1px solid var(--jm-border);
+}
+
+.customer-cart .quantity-control {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px;
+    border: 1px solid var(--jm-border);
+    border-radius: 9px;
+    background: var(--jm-white);
+}
+
+.customer-cart .quantity-control form {
+    margin: 0;
+}
+
+.customer-cart .quantity-control .btn {
+    width: 28px;
+    min-width: 28px;
+    min-height: 28px;
+    height: 28px;
+    padding: 0;
+    border: 0;
+    background: var(--jm-soft);
+    color: var(--jm-black);
+    font-size: 16px;
+    line-height: 1;
+}
+
+.customer-cart .quantity-control .btn:disabled {
+    color: var(--jm-muted);
+    opacity: .55;
+}
+
+.customer-cart .cart-remove-button {
+    min-height: auto;
+    padding: 4px 0;
+    border: 0;
+    background: transparent;
+    color: var(--jm-secondary);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.customer-cart .cart-remove-button:hover {
+    color: var(--jm-black);
+}
+
+.customer-cart .customer-cart-summary {
+    min-width: 310px;
+    background: var(--jm-white);
+    border: 1px solid var(--jm-border);
+    border-radius: 12px;
+    padding: 23px;
+}
+
+.customer-cart .customer-cart-summary .summary-total {
+    color: var(--jm-black);
+    font-size: 23px;
+    font-weight: 750;
+}
+
+.customer-checkout .customer-form-card,
+.customer-checkout .customer-summary-card {
+    padding: 25px;
+    height: 100%;
+}
+
+.customer-checkout .section-card-title {
+    color: var(--jm-black);
+    font-size: 17px;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.customer-checkout .checkout-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--jm-border);
+}
+
+.customer-checkout .checkout-item:last-of-type {
+    border-bottom: 0;
+}
+
+.customer-checkout .checkout-item img {
+    flex: 0 0 auto;
+    border: 1px solid var(--jm-border);
+    background: var(--jm-soft);
+}
+
+.customer-checkout .checkout-grand-total {
+    border-top: 1px solid var(--jm-border);
+    margin-top: 14px;
+    padding-top: 18px;
+    font-size: 17px;
+    font-weight: 750;
+}
+
+.customer-profile {
+    max-width: 1020px;
+}
+
+.customer-profile-heading {
+    margin-bottom: 24px;
+}
+
+.customer-profile .customer-info-card {
+    background: var(--jm-white);
+    border: 1px solid var(--jm-border);
+    border-radius: 14px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.04);
+    padding: 30px;
+}
+
+.customer-profile .customer-info-top {
+    padding-bottom: 22px;
+    border-bottom: 1px solid var(--jm-border);
+}
+
+.customer-profile .customer-avatar {
+    width: 60px;
+    height: 60px;
+    border: 1px solid var(--jm-border);
+    background: var(--jm-soft);
+    color: var(--jm-black);
+}
+
+.customer-profile .customer-info-top h3 {
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.customer-profile .customer-info-top span {
+    color: var(--jm-secondary);
+    font-size: 12px;
+}
+
+.customer-profile .customer-info-divider {
+    background: var(--jm-border);
+    margin: 23px 0;
+}
+
+.customer-profile .customer-info-card h5 {
+    color: var(--jm-black);
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 17px;
+}
+
+.customer-profile .customer-info-grid {
+    gap: 16px;
+}
+
+.customer-profile .customer-info-item {
+    min-width: 0;
+    padding: 13px 15px;
+    border: 1px solid var(--jm-border);
+    border-radius: 9px;
+    background: var(--jm-white);
+}
+
+.customer-profile .customer-info-item span {
+    color: var(--jm-muted);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .35px;
+    text-transform: uppercase;
+}
+
+.customer-profile .customer-info-item p {
+    color: var(--jm-black);
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.6;
+}
+
+.customer-profile .customer-address {
+    margin-bottom: 16px;
+}
+
+.customer-profile .customer-card-footer {
+    border-top: 1px solid var(--jm-border);
+    padding-top: 22px;
+    margin-top: 24px;
+}
+
+.customer-profile .customer-edit-button,
+.customer-profile .customer-save-button,
+.customer-profile .customer-cancel-button,
+.customer-profile .customer-logout-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 42px;
+    border-radius: 8px;
+    padding: 10px 17px;
+    font-size: 13px;
+    font-weight: 650;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.customer-profile .customer-logout-button {
+    background: var(--jm-white);
+    border: 1px solid var(--jm-border-strong);
+    color: var(--jm-secondary-strong);
+}
+
+.customer-profile .customer-logout-button:hover {
+    background: var(--jm-soft);
+    color: var(--jm-black);
+}
+
+.customer-profile .customer-edit-form .customer-info-card {
+    max-width: 820px;
+    margin: 0 auto;
+}
+
+.customer-profile .customer-info-card .form-control {
+    padding: 11px 13px;
+}
+
+.customer-product-detail .product-detail-image {
+    width: 100%;
+    max-height: 600px;
+    object-fit: cover;
+    border: 1px solid var(--jm-border);
+    border-radius: 14px;
+    background: var(--jm-soft);
+}
+
+.customer-product-detail .customer-detail-panel {
+    padding: 26px;
+}
+
+.customer-product-detail .product-detail-material {
+    color: var(--jm-muted);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .7px;
+    text-transform: uppercase;
+}
+
+.customer-product-detail .product-detail-price {
+    color: var(--jm-black);
+    font-size: 25px;
+    font-weight: 750;
+}
+
+.customer-product-detail .variant-option {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    border: 1px solid var(--jm-border-strong);
+    border-radius: 8px;
+    color: var(--jm-secondary-strong);
+    cursor: pointer;
+}
+
+.customer-product-detail .variant-option:has(input:checked) {
+    border-color: var(--jm-black);
+    background: var(--jm-soft);
+    color: var(--jm-black);
+}
+
+.customer-product-detail .variant-option .form-check-input {
+    margin: 0;
+}
+
+.customer-orders .order-status {
+    display: inline-flex;
+    padding: 6px 10px;
+    border: 1px solid var(--jm-border-strong);
+    border-radius: 50px;
+    background: var(--jm-soft);
+    color: var(--jm-secondary-strong);
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.customer-orders .order-info-card {
+    background: var(--jm-white);
+    border: 1px solid var(--jm-border);
+    border-radius: 12px;
+    padding: 22px;
+}
+
+.customer-orders .order-info-card h5 {
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.customer-orders .order-total-row {
+    background: var(--jm-soft);
+}
+
+.customer-customer-nav-spacer {
+    height: 1px;
+}
+
+@media (max-width: 991.98px) {
+    .customer-product-image {
+        height: 235px;
+    }
+
+    .customer-cart .customer-cart-summary {
+        width: 100%;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .joymaker-customer-page,
+    .customer-profile {
+        padding-top: 28px !important;
+        padding-bottom: 40px !important;
+    }
+
+    .customer-catalog .customer-filter-panel,
+    .customer-checkout .customer-form-card,
+    .customer-checkout .customer-summary-card,
+    .customer-product-detail .customer-detail-panel,
+    .customer-profile .customer-info-card {
+        padding: 18px !important;
+    }
+
+    .customer-product-image {
+        height: 205px;
+    }
+
+    .customer-product-card-body {
+        padding: 13px;
+    }
+
+    .customer-cart .table thead th,
+    .customer-cart .table td {
+        padding: 12px;
+    }
+
+    .customer-profile .customer-info-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+body:has(.joymaker-customer-page),
+body:has(.customer-profile) {
+    background: #F8F9FA;
+}
+
+.joymaker-customer-page input[type="radio"],
+.joymaker-customer-page input[type="checkbox"] {
+    accent-color: #000000;
+}
+
+.joymaker-customer-page .pagination {
+    gap: 5px;
+}
+
+.joymaker-customer-page .pagination .page-link {
+    min-width: 38px;
+    min-height: 38px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #DDDDDD;
+    border-radius: 7px !important;
+    background: #FFFFFF;
+    color: #565656;
+    font-size: 13px;
+}
+
+.joymaker-customer-page .pagination .page-item.active .page-link {
+    border-color: #000000;
+    background: #000000;
+    color: #FFFFFF;
+}
+
+.joymaker-customer-page .pagination .page-item.disabled .page-link {
+    background: #F5F4F4;
+    color: #979797;
+}
+
+.joymaker-customer-page .btn:disabled {
+    background: #D3D4D5 !important;
+    border-color: #D3D4D5 !important;
+    color: #6A6A6A !important;
+    opacity: 1;
+}
+
+.customer-cart .customer-cart-table,
+.customer-orders .customer-orders-table {
+    overflow: hidden;
+}
+
+.customer-cart .customer-cart-table .table,
+.customer-orders .customer-orders-table .table {
+    min-width: 760px;
+}
+
+.customer-cart .customer-cart-table form,
+.customer-cart .customer-cart-summary form {
+    margin-bottom: 0;
+}
+
+.customer-cart .customer-cart-summary .btn {
+    width: 100%;
+}
+
+.customer-checkout .customer-summary-card {
+    position: sticky;
+    top: 24px;
+}
+
+.customer-product-detail .customer-detail-panel h1 {
+    font-size: clamp(25px, 2.8vw, 34px);
+    font-weight: 700 !important;
+    line-height: 1.25;
+    margin-bottom: 12px;
+}
+
+.customer-product-detail .customer-detail-panel p {
+    color: #6A6A6A;
+    font-size: 14px;
+    line-height: 1.75;
+}
+
+.customer-product-detail .customer-detail-panel .border-top {
+    border-color: #DDDDDD !important;
+}
+
+.customer-product-detail #stock-label {
+    color: #565656;
+    font-size: 13px;
+}
+
+.customer-orders .order-info-card {
+    line-height: 1.75;
+    color: #565656;
+}
+
+.customer-orders .order-info-card h5 {
+    padding-bottom: 12px;
+    border-bottom: 1px solid #F5F4F4;
+}
+
+@media (max-width: 767.98px) {
+    .customer-checkout .customer-summary-card {
+        position: static;
+    }
+
+    .customer-cart .customer-cart-summary {
+        min-width: 0;
+    }
+}
+
+.customer-catalog .customer-filter-actions .btn {
+    flex: 1 1 0;
+    min-width: 0;
+    padding-left: 8px;
+    padding-right: 8px;
+    white-space: nowrap;
+}
+
+.customer-orders .badge {
+    background: #F5F4F4 !important;
+    border: 1px solid #D3D4D5;
+    color: #565656 !important;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 6px 10px;
+}
+
+body:has(.joymaker-customer-page) .joymaker-customer-navbar {
+    position: relative;
+    z-index: 20;
+    padding-top: 13px !important;
+    padding-bottom: 13px !important;
+    background: #FFFFFF !important;
+    border-bottom: 1px solid #DDDDDD !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, .025);
+}
+
+body:has(.joymaker-customer-page) .joymaker-customer-navbar a {
+    color: #000000 !important;
+    font-size: 13px;
+    font-weight: 650;
+}
+
+body:has(.joymaker-customer-page) .joymaker-customer-navbar a:hover {
+    color: #565656 !important;
+}
+
+body:has(.joymaker-customer-page) .joymaker-customer-navbar .container > a {
+    gap: 10px !important;
+}
+
+body:has(.joymaker-customer-page) .joymaker-customer-navbar img {
+    max-height: 36px;
+    width: auto;
+}
+
+@media (max-width: 575.98px) {
+    body:has(.joymaker-customer-page) .joymaker-customer-navbar .container {
+        align-items: flex-start !important;
+    }
+
+    body:has(.joymaker-customer-page) .joymaker-customer-navbar .container > div {
+        width: 100%;
+        justify-content: space-between;
+        gap: 9px !important;
+    }
+}
+
+.joymaker-customer-page .text-success,
+.joymaker-customer-page .text-danger,
+.joymaker-customer-page .text-warning,
+.joymaker-customer-page .text-info,
+.customer-profile .text-success,
+.customer-profile .text-danger,
+.customer-profile .text-warning,
+.customer-profile .text-info {
+    color: #565656 !important;
+}
+
+.joymaker-customer-page .bg-success,
+.joymaker-customer-page .bg-danger,
+.joymaker-customer-page .bg-warning,
+.joymaker-customer-page .bg-info {
+    background: #F5F4F4 !important;
+    color: #565656 !important;
+}

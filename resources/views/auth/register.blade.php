@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Daftar - UniClub</title>
+    <title>Daftar - JOYMAKER KAOS POLOS</title>
     <link rel="stylesheet" href="{{ asset('icomoon/icomoon.css') }}">
     <link rel="stylesheet" href="{{ asset('css/vendor.css') }}">
     <link rel="stylesheet" href="{{ asset('style.css') }}">
@@ -13,7 +13,7 @@
 <body class="customer-auth-page">
     <main class="customer-auth-shell">
         <section class="customer-auth-side">
-            <a href="{{ route('home') }}" class="customer-auth-logo"><img src="{{ asset('images/logo.png') }}" alt="UniClub"></a>
+            <a href="{{ route('home') }}" class="customer-auth-logo"><img src="{{ asset('images/logo.png') }}" alt="JOYMAKER KAOS POLOS"></a>
             <div class="customer-auth-message">
                 <span class="customer-auth-eyebrow">GABUNG BERSAMA KAMI</span>
                 <h1>Mulai temukan<br>pilihan favoritmu.</h1>

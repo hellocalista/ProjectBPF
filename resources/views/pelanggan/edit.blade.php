@@ -1,9 +1,9 @@
 @extends('layouts.AppDashboard')
 
-@section('title', 'Edit Profil - UniClub')
+@section('title', 'Edit Profil - JOYMAKER KAOS POLOS')
 
 @section('content')
-<section class="container padding-large customer-profile">
+<section class="container padding-large joymaker-customer-page customer-profile">
 
     <div class="profile-navigation">
         <a href="{{ route('pelanggan.profile') }}"

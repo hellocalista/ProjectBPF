@@ -2,7 +2,7 @@
 <html lang="en">
 
 <head>
-    <title>Grosir kaos polos - Joymaker</title>
+    <title>JOYMAKER KAOS POLOS</title>
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -103,50 +103,169 @@
         </div>
     </div>
 
-    <div class="offcanvas offcanvas-end" data-bs-scroll="true" tabindex="-1" id="offcanvasCart"
-        aria-labelledby="My Cart">
-        <div class="offcanvas-header justify-content-center">
-            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
-        </div>
-        <div class="offcanvas-body">
-            <div class="order-md-last">
-                <h4 class="d-flex justify-content-between align-items-center mb-4">
-                    <span class="text-primary">Your cart</span>
-                    <span class="badge bg-primary rounded-circle pt-2">3</span>
-                </h4>
 
-                <ul class="list-group mb-4">
-                    <li class="list-group-item d-flex justify-content-between lh-sm">
-                        <div>
-                            <h6 class="my-0">Grey Hoodie</h6>
-                            <small class="text-body-secondary">Brief description</small>
-                        </div>
-                        <span class="text-body-secondary">$120</span>
-                    </li>
-                    <li class="list-group-item d-flex justify-content-between lh-sm">
-                        <div>
-                            <h6 class="my-0">Graphic T-Shirt</h6>
-                            <small class="text-body-secondary">Brief description</small>
-                        </div>
-                        <span class="text-body-secondary">$80</span>
-                    </li>
-                    <li class="list-group-item d-flex justify-content-between lh-sm">
-                        <div>
-                            <h6 class="my-0">Black T-Shirt</h6>
-                            <small class="text-body-secondary">Brief description</small>
-                        </div>
-                        <span class="text-body-secondary">$50</span>
-                    </li>
-                    <li class="list-group-item d-flex justify-content-between">
-                        <span class="fw-bold">Total (USD)</span>
-                        <strong>$250</strong>
-                    </li>
-                </ul>
+<div class="offcanvas offcanvas-end" data-bs-scroll="true" tabindex="-1"
+    id="offcanvasCart" aria-labelledby="cartTitle">
 
-                <button class="w-100 btn btn-dark" type="submit">Continue to checkout</button>
-            </div>
-        </div>
+    <div class="offcanvas-header border-bottom">
+        <h5 class="offcanvas-title fw-bold" id="cartTitle">
+            Keranjang Belanja
+        </h5>
+        <button type="button" class="btn-close"
+            data-bs-dismiss="offcanvas" aria-label="Tutup"></button>
     </div>
+
+    <div class="offcanvas-body">
+
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <span>Produk pilihanmu</span>
+            <span class="badge bg-dark rounded-pill">
+                {{ $miniCartCount }}
+            </span>
+        </div>
+
+        @if(count($miniCart))
+            <ul class="list-group mb-4">
+
+                @foreach($miniCart as $item)
+                    @php
+                        $miniCartImage = $item['listing']->gambar
+                            ?: $item['listing']->produk->gambar;
+                    @endphp
+
+                    <li class="list-group-item py-3">
+                        <div class="d-flex gap-3">
+
+                            <img
+                                src="{{ $miniCartImage
+                                    ? asset('storage/' . $miniCartImage)
+                                    : asset('images/kaos-polos-placeholder.svg') }}"
+                                alt="{{ $item['listing']->produk->nama }}"
+                                width="65"
+                                height="80"
+                                class="rounded"
+                                style="object-fit: cover;">
+
+                            <div class="flex-grow-1">
+
+                                <strong class="d-block">
+                                    {{ $item['listing']->produk->nama }}
+                                </strong>
+
+                                <div class="small text-secondary mt-1">
+                                    {{ $item['variation']->warna }}
+                                    /
+                                    {{ $item['variation']->ukuran }}
+                                </div>
+
+                                <div class="small mt-1">
+                                    Rp {{ number_format($item['listing']->harga_jual, 0, ',', '.') }}
+                                </div>
+
+                                <div class="d-flex align-items-center gap-2 mt-2">
+
+                                    <form action="{{ route('pelanggan.keranjang.update', [$item['listing']->id, $item['variation']->id]) }}"
+                                        method="POST">
+                                        @csrf
+                                        @method('PATCH')
+
+                                        <input type="hidden" name="jumlah"
+                                            value="{{ max(1, $item['jumlah'] - 1) }}">
+
+                                        <button type="submit"
+                                            class="btn btn-sm btn-outline-secondary"
+                                            {{ $item['jumlah'] <= 1 ? 'disabled' : '' }}>
+                                            −
+                                        </button>
+                                    </form>
+
+                                    <span class="small fw-semibold">
+                                        {{ $item['jumlah'] }}
+                                    </span>
+
+                                    <form action="{{ route('pelanggan.keranjang.update', [$item['listing']->id, $item['variation']->id]) }}"
+                                        method="POST">
+                                        @csrf
+                                        @method('PATCH')
+
+                                        <input type="hidden" name="jumlah"
+                                            value="{{ min($item['stock'], $item['jumlah'] + 1) }}">
+
+                                        <button type="submit"
+                                            class="btn btn-sm btn-outline-secondary"
+                                            {{ $item['jumlah'] >= $item['stock'] ? 'disabled' : '' }}>
+                                            +
+                                        </button>
+                                    </form>
+
+                                    <form action="{{ route('pelanggan.keranjang.destroy', [$item['listing']->id, $item['variation']->id]) }}"
+                                        method="POST" class="ms-auto">
+                                        @csrf
+                                        @method('DELETE')
+
+                                        <button type="submit"
+                                            class="btn btn-sm btn-link text-dark p-0">
+                                            Hapus
+                                        </button>
+                                    </form>
+
+                                </div>
+
+                                <div class="small text-secondary mt-1">
+                                    Stok: {{ $item['stock'] }} pcs
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <div class="text-end mt-2 fw-semibold">
+                            Subtotal: Rp {{ number_format($item['subtotal'], 0, ',', '.') }}
+                        </div>
+                    </li>
+                @endforeach
+
+                <li class="list-group-item d-flex justify-content-between py-3">
+                    <strong>Total Belanja</strong>
+                    <strong>
+                        Rp {{ number_format($miniCartTotal, 0, ',', '.') }}
+                    </strong>
+                </li>
+
+            </ul>
+
+            <a href="{{ route('pelanggan.keranjang') }}"
+                class="btn btn-outline-dark w-100 mb-2">
+                Lihat Keranjang
+            </a>
+
+            <a href="{{ route('pelanggan.checkout') }}"
+                class="btn btn-dark w-100">
+                Lanjut ke Pembayaran
+            </a>
+        @else
+
+            <div class="text-center py-5">
+                <iconify-icon icon="mdi:cart-outline"
+                    style="font-size: 55px;"></iconify-icon>
+
+                <h6 class="mt-3">Keranjang masih kosong</h6>
+
+                <p class="text-secondary small">
+                    Yuk, pilih kaos polos favoritmu!
+                </p>
+
+                <a href="{{ route('pelanggan.katalog') }}"
+                    class="btn btn-dark">
+                    Mulai Belanja
+                </a>
+            </div>
+
+        @endif
+
+    </div>
+</div>
+
 
     <div class="offcanvas offcanvas-end" data-bs-scroll="true" tabindex="-1" id="offcanvasSearch"
         aria-labelledby="Search">
@@ -172,7 +291,7 @@
     </div>
 
 
-    <nav class="main-menu d-flex navbar fixed-top navbar-expand-lg py-4 ">
+    <nav class="main-menu d-flex navbar fixed-top navbar-expand-lg py-2 ">
         <div class="container">
             <div class="main-logo">
                 <a href="{{ route('home') }}">
@@ -197,54 +316,10 @@
 
                     <ul class="navbar-nav menu-list list-unstyled d-flex gap-md-3 ps-lg-5 mb-0">
                         <li class="nav-item">
-                            <a href="{{ route('home') }}" class="nav-link mx-2 active">Home</a>
-                        </li>
-                        <li class="nav-item dropdown">
-                            <a class="nav-link mx-2 dropdown-toggle" role="button" id="pages"
-                                data-bs-toggle="dropdown" aria-expanded="false">Pages</a>
-                            <ul class="dropdown-menu" aria-labelledby="pages">
-                                <li><a href="#" class="dropdown-item">About Us<span
-                                            class="badge bg-secondary-subtle text-dark ms-2">PRO</span></a></li>
-                                <li><a href="#" class="dropdown-item">Shop<span
-                                            class="badge bg-secondary-subtle text-dark ms-2">PRO</span></a></li>
-                                <li><a href="#" class="dropdown-item">Single Product<span
-                                            class="badge bg-secondary-subtle text-dark ms-2">PRO</span></a></li>
-                                <li><a href="#" class="dropdown-item">Cart<span
-                                            class="badge bg-secondary-subtle text-dark ms-2">PRO</span></a></li>
-                                <li><a href="#" class="dropdown-item">Wishlist<span
-                                            class="badge bg-secondary-subtle text-dark ms-2">PRO</span></a></li>
-                                <li><a href="#" class="dropdown-item">Checkout<span
-                                            class="badge bg-secondary-subtle text-dark ms-2">PRO</span></a></li>
-                                <li><a href="#" class="dropdown-item">Blog<span
-                                            class="badge bg-secondary-subtle text-dark ms-2">PRO</span></a></li>
-                                <li><a href="#" class="dropdown-item">Single Post<span
-                                            class="badge bg-secondary-subtle text-dark ms-2">PRO</span></a></li>
-                                <li><a href="#" class="dropdown-item">Contact<span
-                                            class="badge bg-secondary-subtle text-dark ms-2">PRO</span></a></li>
-                                <li><a href="#" class="dropdown-item">FAQs<span
-                                            class="badge bg-secondary-subtle text-dark ms-2">PRO</span></a></li>
-                                <li><a href="#" class="dropdown-item">Account<span
-                                            class="badge bg-secondary-subtle text-dark ms-2">PRO</span></a></li>
-                                <li><a href="#" class="dropdown-item">Thankyou<span
-                                            class="badge bg-secondary-subtle text-dark ms-2">PRO</span></a></li>
-                                <li><a href="#" class="dropdown-item">Error 404<span
-                                            class="badge bg-secondary-subtle text-dark ms-2">PRO</span></a></li>
-                                <li><a href="#" class="dropdown-item">Styles<span
-                                            class="badge bg-secondary-subtle text-dark ms-2">PRO</span></a></li>
-                            </ul>
+                            <a href="{{ route('home') }}" class="nav-link mx-2 {{ request()->routeIs('home') ? 'active' : '' }}">Home</a>
                         </li>
                         <li class="nav-item">
-                            <a href="#" class="nav-link mx-2">Shop</a>
-                        </li>
-                        <li class="nav-item">
-                            <a href="#" class="nav-link mx-2">T-Shirts</a>
-                        </li>
-                        <li class="nav-item">
-                            <a href="#" class="nav-link mx-2">Hoodies</a>
-                        </li>
-                        <li class="nav-item">
-                            <a href="https://templatesjungle.gumroad.com/l/uniclub-t-shirt-bootstrap5-eCommerce-website-template"
-                                class="nav-link mx-2" target="_blank">GET PRO</a>
+                            <a href="{{ route('pelanggan.katalog') }}" class="nav-link mx-2 {{ request()->routeIs('pelanggan.katalog') ? 'active' : '' }}">Belanja</a>
                         </li>
                     </ul>
 
@@ -255,18 +330,13 @@
                                     <iconify-icon icon="healthicons:person" class="fs-4"></iconify-icon>
                                 </a>
                             </li>
-                            <li>
-                                <a href="#" class="mx-3">
-                                    <iconify-icon icon="mdi:heart" class="fs-4"></iconify-icon>
-                                </a>
-                            </li>
 
                             <li class="">
                                 <a href="#" class="mx-3" data-bs-toggle="offcanvas"
                                     data-bs-target="#offcanvasCart" aria-controls="offcanvasCart">
                                     <iconify-icon icon="mdi:cart" class="fs-4 position-relative"></iconify-icon>
                                     <span class="position-absolute translate-middle badge rounded-circle bg-primary">
-                                        03
+                                        {{ $miniCartCount ?? 0 }}
                                     </span>
                                 </a>
                             </li>
@@ -292,11 +362,6 @@
                     <li>
                         <a href="{{ auth()->check() ? route('pelanggan.profile') : route('login', 'pelanggan') }}" class="me-4" aria-label="Akun pelanggan">
                             <iconify-icon icon="healthicons:person" class="fs-4 me-2"></iconify-icon>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="#" class="me-4">
-                            <iconify-icon icon="mdi:heart" class="fs-4 me-2"></iconify-icon>
                         </a>
                     </li>
 
@@ -326,10 +391,10 @@
         <div class="container padding-large">
             <div class="row">
                 <div class="col-md-6 col-lg-5 offset-md-2 text-center bg-black p-5">
-                    <h2 class="display-1 banner-text text-uppercase text-white mt-3">Street Wears</h2>
-                    <p class="text-uppercase text-white mb-4">High quality cool tshirts for street fashion</p>
+                    <h2 class="display-1 banner-text text-uppercase text-white mt-3">Grosir Kaos Polos</h2>
+                    <p class="text-uppercase text-white mb-4">Temukan berbagai pilihan kaos polos dengan bahan nyaman, warna beragam, dan kualitas yang cocok untuk setiap aktivitas.</p>
                     <a href="#" class="btn btn-outline-light btn-wrap">
-                        Start Shopping <i class="icon icon-arrow-io fs-5 align-text-bottom"></i>
+                        Mulai Belanja <i class="icon icon-arrow-io fs-5 align-text-bottom"></i>
                     </a>
                 </div>
             </div>
@@ -345,9 +410,9 @@
                             <iconify-icon class="service-icon text-primary fs-2"
                                 icon="ci:shopping-cart-02"></iconify-icon>
                         </div>
-                        <h4 class="py-2 m-0">Free Delivery</h3>
+                        <h4 class="py-2 m-0">Pengiriman Praktis</h3>
                             <div class="card-text">
-                                <p class="blog-paragraph fs-6">Lorem ipsum dolor sit amet, consectetur adipi elit.</p>
+                                <p class="blog-paragraph fs-6">Pesanan kaos polos dikemas dengan rapi dan diproses sesuai detail pesanan.</p>
                             </div>
                     </div>
                 </div>
@@ -357,9 +422,9 @@
                             <iconify-icon class="service-icon text-primary fs-2"
                                 icon="tdesign:secured"></iconify-icon>
                         </div>
-                        <h4 class="py-2 m-0">100% secure payment</h3>
+                        <h4 class="py-2 m-0">Pembayaran Mudah</h3>
                             <div class="card-text">
-                                <p class="blog-paragraph fs-6">Lorem ipsum dolor sit amet, consectetur adipi elit.</p>
+                                <p class="blog-paragraph fs-6">Pilih metode pembayaran yang tersedia untuk menyelesaikan pesananmu.</p>
                             </div>
                     </div>
                 </div>
@@ -368,9 +433,9 @@
                         <div>
                             <iconify-icon class="service-icon text-primary fs-2" icon="la:award"></iconify-icon>
                         </div>
-                        <h4 class="py-2 m-0">Quality guarantee</h3>
+                        <h4 class="py-2 m-0">Produk Berkualitas</h3>
                             <div class="card-text">
-                                <p class="blog-paragraph fs-6">Lorem ipsum dolor sit amet, consectetur adipi elit.</p>
+                                <p class="blog-paragraph fs-6">Pilihan kaos polos dengan beragam bahan, warna, dan ukuran sesuai kebutuhan.</p>
                             </div>
                     </div>
                 </div>
@@ -380,9 +445,9 @@
                             <iconify-icon class="service-icon text-primary fs-2"
                                 icon="solar:dollar-outline"></iconify-icon>
                         </div>
-                        <h4 class="py-2 m-0">Daily Offer</h3>
+                        <h4 class="py-2 m-0">Promo Menarik</h3>
                             <div class="card-text">
-                                <p class="blog-paragraph fs-6">Lorem ipsum dolor sit amet, consectetur adipi elit.</p>
+                                <p class="blog-paragraph fs-6">Nikmati berbagai penawaran menarik untuk mendapatkan kaos polos favoritmu.</p>
                             </div>
                     </div>
                 </div>
@@ -393,244 +458,66 @@
 
     <section id="new-arrival" class="product-store">
         <div class="container">
-            <h2 class="display-5 fw-light text-uppercase text-center mb-5">New Arrivals</h2>
+            <h2 class="display-5 fw-light text-uppercase text-center mb-5">Baru Tiba</h2>
             <div class="row">
-                <div class="col-md-6 col-lg-3 my-4">
-                    <div class="product-item">
-                        <div class="image-holder" style="width: 100%; height: 100%;">
-                            <img src="{{ asset('images/item1.jpg') }}" alt="Books"
-                                class="product-image img-fluid">
-                        </div>
-                        <div class="cart-concern">
-                            <div class="cart-button d-flex justify-content-between align-items-center">
-                                <a href="#"
-                                    class="btn-wrap cart-link d-flex align-items-center text-capitalize fs-6 ">add to
-                                    cart <i class="icon icon-arrow-io pe-1"></i>
-                                </a>
-                                <a href="#" class="view-btn">
-                                    <i class="icon icon-screen-full"></i>
-                                </a>
-                                <a href="#" class="wishlist-btn">
-                                    <i class="icon icon-heart"></i>
-                                </a>
-                            </div>
-                        </div>
-                        <div class="product-detail d-flex justify-content-between align-items-center mt-4">
-                            <h4 class="product-title mb-0">
-                                <a href="#">Seven Zero Five</a>
-                            </h4>
-                            <p class="m-0 fs-5 fw-normal">$40.00</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-6 col-lg-3 my-4">
-                    <div class="z-1 position-absolute rounded-3 m-3 px-3 border border-dark-subtle">
-                        New
-                    </div>
-                    <div class="product-item">
-                        <div class="image-holder">
-                            <img src="{{ asset('images/item2.jpg') }}" alt="Books"
-                                class="product-image img-fluid">
-                        </div>
-                        <div class="cart-concern">
-                            <div class="cart-button d-flex justify-content-between align-items-center">
-                                <a href="#"
-                                    class="btn-wrap cart-link d-flex align-items-center text-capitalize fs-6 ">add to
-                                    cart <i class="icon icon-arrow-io pe-1"></i>
-                                </a>
-                                <a href="#" class="view-btn">
-                                    <i class="icon icon-screen-full"></i>
-                                </a>
-                                <a href="#" class="wishlist-btn">
-                                    <i class="icon icon-heart"></i>
+                @forelse ($featuredProducts as $listing)
+                    @php
+    $availableVariants = $listing->produk->variasi->filter(function ($variation) use ($listing) {
+        return $variation->stokPenjual->contains(function ($stock) use ($listing) {
+            return (int) $stock->penjual_user_id === (int) $listing->penjual_user_id && (int) $stock->stok > 0;
+        });
+    });
+
+    $totalStock = $listing->produk->variasi->sum(function ($variation) use ($listing) {
+        return (int) ($variation->stokPenjual->firstWhere('penjual_user_id', $listing->penjual_user_id)?->stok ?? 0);
+    });
+
+    $imagePath = $listing->gambar ?: $listing->produk->gambar;
+
+    $productImage = $imagePath
+        ? asset('storage/' . $imagePath)
+        : asset('images/kaos-polos-placeholder.svg');
+@endphp
+                    <div class="col-md-6 col-lg-3 my-4">
+                        <div class="product-item">
+                            <div class="image-holder">
+                                <a href="{{ route('pelanggan.produk.show', $listing) }}">
+                                    <img src="{{ $productImage }}" alt="{{ $listing->produk->nama }}" class="product-image img-fluid">
                                 </a>
                             </div>
-                        </div>
-                        <div class="product-detail d-flex justify-content-between align-items-center mt-4">
-                            <h4 class="product-title mb-0">
-                                <a href="#">Seven Zero Five</a>
-                            </h4>
-                            <p class="m-0 fs-5 fw-normal">$40.00</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-6 col-lg-3 my-4">
-                    <div class="product-item">
-                        <div class="image-holder">
-                            <img src="{{ asset('images/item3.jpg') }}" alt="Books"
-                                class="product-image img-fluid">
-                        </div>
-                        <div class="cart-concern">
-                            <div class="cart-button d-flex justify-content-between align-items-center">
-                                <a href="#"
-                                    class="btn-wrap cart-link d-flex align-items-center text-capitalize fs-6 ">add to
-                                    cart <i class="icon icon-arrow-io pe-1"></i>
-                                </a>
-                                <a href="#" class="view-btn">
-                                    <i class="icon icon-screen-full"></i>
-                                </a>
-                                <a href="#" class="wishlist-btn">
-                                    <i class="icon icon-heart"></i>
-                                </a>
+                            <div class="cart-concern">
+                                <div class="cart-button d-flex justify-content-between align-items-center">
+                                    <a href="{{ route('pelanggan.produk.show', $listing) }}" class="btn-wrap cart-link d-flex align-items-center text-capitalize fs-6">
+                                        Lihat Detail <i class="icon icon-arrow-io pe-1"></i>
+                                    </a>
+                                    <a href="{{ route('pelanggan.produk.show', $listing) }}" class="view-btn" aria-label="Lihat {{ $listing->produk->nama }}">
+                                        <i class="icon icon-screen-full"></i>
+                                    </a>
+                                </div>
                             </div>
-                        </div>
-                        <div class="product-detail d-flex justify-content-between align-items-center mt-4">
-                            <h4 class="product-title mb-0">
-                                <a href="#">Seven Zero Five</a>
-                            </h4>
-                            <p class="m-0 fs-5 fw-normal">$40.00</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-6 col-lg-3 my-4">
-                    <div class="z-1 position-absolute rounded-3 m-3 px-3 border border-dark-subtle">
-                        Sale
-                    </div>
-                    <div class="product-item">
-                        <div class="image-holder">
-                            <img src="{{ asset('images/item4.jpg') }}" alt="Books"
-                                class="product-image img-fluid">
-                        </div>
-                        <div class="cart-concern">
-                            <div class="cart-button d-flex justify-content-between align-items-center">
-                                <a href="#"
-                                    class="btn-wrap cart-link d-flex align-items-center text-capitalize fs-6 ">add to
-                                    cart <i class="icon icon-arrow-io pe-1"></i>
-                                </a>
-                                <a href="#" class="view-btn">
-                                    <i class="icon icon-screen-full"></i>
-                                </a>
-                                <a href="#" class="wishlist-btn">
-                                    <i class="icon icon-heart"></i>
-                                </a>
+                            <div class="product-detail d-flex justify-content-between align-items-center mt-4">
+                                <h4 class="product-title mb-0">
+                                    <a href="{{ route('pelanggan.produk.show', $listing) }}">{{ $listing->produk->nama }}</a>
+                                </h4>
+                                <p class="m-0 fs-5 fw-normal">Rp {{ number_format($listing->harga_jual, 0, ',', '.') }}</p>
                             </div>
-                        </div>
-                        <div class="product-detail d-flex justify-content-between align-items-center mt-4">
-                            <h4 class="product-title mb-0">
-                                <a href="#">Seven Zero Five</a>
-                            </h4>
-                            <p class="m-0 fs-5 fw-normal">$40.00</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-6 col-lg-3 my-4">
-                    <div class="product-item">
-                        <div class="image-holder">
-                            <img src="{{ asset('images/item1.jpg') }}" alt="Books"
-                                class="product-image img-fluid">
-                        </div>
-                        <div class="cart-concern">
-                            <div class="cart-button d-flex justify-content-between align-items-center">
-                                <a href="#"
-                                    class="btn-wrap cart-link d-flex align-items-center text-capitalize fs-6 ">add to
-                                    cart <i class="icon icon-arrow-io pe-1"></i>
-                                </a>
-                                <a href="#" class="view-btn">
-                                    <i class="icon icon-screen-full"></i>
-                                </a>
-                                <a href="#" class="wishlist-btn">
-                                    <i class="icon icon-heart"></i>
-                                </a>
-                            </div>
-                        </div>
-                        <div class="product-detail d-flex justify-content-between align-items-center mt-4">
-                            <h4 class="product-title mb-0">
-                                <a href="#">Seven Zero Five</a>
-                            </h4>
-                            <p class="m-0 fs-5 fw-normal">$40.00</p>
+                            <p class="small text-secondary-dark mt-2 mb-1">Toko: {{ $listing->penjual->name ?? 'Penjual' }}</p>
+                            <p class="small text-secondary-dark mb-1">Stok tersedia: {{ $totalStock }} pcs</p>
+                            <p class="small text-secondary-dark mb-0">{{ $listing->produk->jenis_bahan ?: 'Jenis bahan belum diisi' }}</p>
+                            <p class="small text-secondary-dark mb-0">Warna: {{ $availableVariants->pluck('warna')->unique()->join(', ') }}</p>
+                            <p class="small text-secondary-dark mb-0">Ukuran: {{ $availableVariants->pluck('ukuran')->unique()->join(', ') }}</p>
                         </div>
                     </div>
-                </div>
-                <div class="col-md-6 col-lg-3 my-4">
-                    <div class="product-item">
-                        <div class="image-holder">
-                            <img src="{{ asset('images/item2.jpg') }}" alt="Books"
-                                class="product-image img-fluid">
-                        </div>
-                        <div class="cart-concern">
-                            <div class="cart-button d-flex justify-content-between align-items-center">
-                                <a href="#"
-                                    class="btn-wrap cart-link d-flex align-items-center text-capitalize fs-6 ">add to
-                                    cart <i class="icon icon-arrow-io pe-1"></i>
-                                </a>
-                                <a href="#" class="view-btn">
-                                    <i class="icon icon-screen-full"></i>
-                                </a>
-                                <a href="#" class="wishlist-btn">
-                                    <i class="icon icon-heart"></i>
-                                </a>
-                            </div>
-                        </div>
-                        <div class="product-detail d-flex justify-content-between align-items-center mt-4">
-                            <h4 class="product-title mb-0">
-                                <a href="#">Seven Zero Five</a>
-                            </h4>
-                            <p class="m-0 fs-5 fw-normal">$40.00</p>
-                        </div>
+                @empty
+                    <div class="col-12 text-center py-5">
+                        <h4>Belum Ada Produk dari Penjual</h4>
+                        <p class="text-secondary mb-4">Produk akan tampil setelah Penjual menambahkan produk ke tokonya dan memiliki stok tersedia.</p>
+                        <a href="{{ route('pelanggan.katalog') }}" class="btn btn-dark rounded-3">Buka Belanja</a>
                     </div>
-                </div>
-                <div class="col-md-6 col-lg-3 my-4">
-                    <div class="product-item">
-                        <div class="z-1 position-absolute rounded-3 m-3 px-3 border border-dark-subtle">
-                            Sold
-                        </div>
-                        <div class="image-holder">
-                            <img src="{{ asset('images/item3.jpg') }}" alt="Books"
-                                class="product-image img-fluid">
-                        </div>
-                        <div class="cart-concern">
-                            <div class="cart-button d-flex justify-content-between align-items-center">
-                                <a href="#"
-                                    class="btn-wrap cart-link d-flex align-items-center text-capitalize fs-6 ">add to
-                                    cart <i class="icon icon-arrow-io pe-1"></i>
-                                </a>
-                                <a href="#" class="view-btn">
-                                    <i class="icon icon-screen-full"></i>
-                                </a>
-                                <a href="#" class="wishlist-btn">
-                                    <i class="icon icon-heart"></i>
-                                </a>
-                            </div>
-                        </div>
-                        <div class="product-detail d-flex justify-content-between align-items-center mt-4">
-                            <h4 class="product-title mb-0">
-                                <a href="#">Seven Zero Five</a>
-                            </h4>
-                            <p class="m-0 fs-5 fw-normal">$40.00</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-6 col-lg-3 my-4">
-                    <div class="product-item">
-                        <div class="image-holder">
-                            <img src="{{ asset('images/item4.jpg') }}" alt="Books"
-                                class="product-image img-fluid">
-                        </div>
-                        <div class="cart-concern">
-                            <div class="cart-button d-flex justify-content-between align-items-center">
-                                <a href="#"
-                                    class="btn-wrap cart-link d-flex align-items-center text-capitalize fs-6 ">add to
-                                    cart <i class="icon icon-arrow-io pe-1"></i>
-                                </a>
-                                <a href="#" class="view-btn">
-                                    <i class="icon icon-screen-full"></i>
-                                </a>
-                                <a href="#" class="wishlist-btn">
-                                    <i class="icon icon-heart"></i>
-                                </a>
-                            </div>
-                        </div>
-                        <div class="product-detail d-flex justify-content-between align-items-center mt-4">
-                            <h4 class="product-title mb-0">
-                                <a href="#">Seven Zero Five</a>
-                            </h4>
-                            <p class="m-0 fs-5 fw-normal">$40.00</p>
-                        </div>
-                    </div>
-                </div>
+                @endforelse
             </div>
             <div class="text-center mt-5 pt-4">
-                <button type="submit" class="btn btn-dark rounded-3">View All Products</button>
+                <a href="{{ route('pelanggan.katalog') }}" class="btn btn-dark rounded-3">Lihat Semua Produk</a>
             </div>
         </div>
     </section>
@@ -641,7 +528,7 @@
 
                 <div class="col-md-4 position-relative">
                     <div class="z-1 position-absolute bottom-0 start-0 m-3 mg-lg-5 ps-4 text-white">
-                        <h5 class="text-light text-uppercase">Printed T-Shirts</h5>
+                        <h5 class="text-light text-uppercase">Kaos Polos</h5>
                     </div>
                     <div class="image-holder zoom-effect">
                         <a href="#">
@@ -652,7 +539,7 @@
                 </div>
                 <div class="col-md-4 position-relative ">
                     <div class="z-1 position-absolute bottom-0 start-0 m-3 mg-lg-5 ps-4 text-white">
-                        <h5 class="text-light text-uppercase">Mono T-Shirts</h5>
+                        <h5 class="text-light text-uppercase">Polo Polos</h5>
                     </div>
                     <div class="image-holder zoom-effect">
                         <a href="#">
@@ -663,7 +550,7 @@
                 </div>
                 <div class="col-md-4 position-relative">
                     <div class="z-1 position-absolute bottom-0 start-0 m-3 mg-lg-5 ps-4 text-white">
-                        <h5 class="text-light text-uppercase">Graphic Hoodies</h5>
+                        <h5 class="text-light text-uppercase">Hoodie Polos</h5>
                     </div>
                     <div class="image-holder zoom-effect">
                         <a href="#">
@@ -681,20 +568,15 @@
         <div class="container padding-medium">
             <div class="row banner-content align-items-center">
                 <div class="col-md-4 offset-md-1">
-                    <h2 class="register-text text-white mt-3">Get <span> <em>20% OFF</em> </span> on your first
-                        purchase</h2>
-                    <p class="mb-4">Sign Up for our newsletter and never miss any offers</p>
+                    <h2 class="register-text text-white mt-3">Dapatkan <span> <em>20% DISKON</em> </span>Untuk pembelian pertama</h2>
+                    <p class="mb-4">Daftar ke newsletter kami dan jangan sampai melewatkan penawaran apa pun</p>
                 </div>
                 <div class="col-md-4 offset-md-1">
-                    <form>
-                        <div class="mb-3">
-                            <input type="email" class="form-control form-control-lg rounded-3" name="email"
-                                id="email" placeholder="Enter Your Email Address">
-                        </div>
-                        <div class="d-grid gap-2">
-                            <button type="submit" class="btn btn-dark btn-lg rounded-3">Register it now</button>
-                        </div>
-                    </form>
+                   <div class="d-grid gap-2">
+                        <a href="{{ url('/register') }}" class="btn btn-dark btn-lg rounded-3">
+                        Daftar Sekarang
+                        </a>
+                    </div>
                 </div>
 
             </div>
@@ -707,105 +589,17 @@
                 <div class="col-md-4 offset-md-1">
                     <div class="footer-menu">
                         <img src="{{ asset('images/logo-dark.png') }}" alt="logo">
-                        <div class="social-links mt-4">
-                            <ul class="d-flex list-unstyled gap-3">
-                                <li class="social">
-                                    <a href="#">
-                                        <iconify-icon class="social-icon fs-5 text-white me-4"
-                                            icon="ri:facebook-fill"></iconify-icon>
-                                    </a>
-                                </li>
-                                <li class="social">
-                                    <a href="#">
-                                        <iconify-icon class="social-icon fs-5 text-white me-4"
-                                            icon="ri:twitter-fill"></iconify-icon>
-                                    </a>
-                                </li>
-                                <li class="social">
-                                    <a href="#">
-                                        <iconify-icon class="social-icon fs-5 text-white me-4"
-                                            icon="ri:pinterest-fill"></iconify-icon>
-                                    </a>
-                                </li>
-                                <li class="social">
-                                    <a href="#">
-                                        <iconify-icon class="social-icon fs-5 text-white me-4"
-                                            icon="ri:instagram-fill"></iconify-icon>
-                                    </a>
-                                </li>
-                                <li class="social">
-                                    <a href="#">
-                                        <iconify-icon class="social-icon fs-5 text-white me-4"
-                                            icon="ri:youtube-fill"></iconify-icon>
-                                    </a>
-                                </li>
-
-                            </ul>
-                        </div>
                     </div>
                 </div>
                 <div class="col-md-2">
                     <div class="footer-menu">
-                        <h6 class="text-uppercase fw-bold text-white mb-4">Quick Links</h6>
+                        <h6 class="text-uppercase fw-bold text-white mb-4">Tautan Cepat</h6>
                         <ul class="menu-list list-unstyled">
                             <li class="menu-item">
-                                <a href="#" class="footer-link">Home</a>
+                              <a href="{{ route('home') }}" class="footer-link">Home</a>
                             </li>
                             <li class="menu-item">
-                                <a href="#" class="footer-link">About us</a>
-                            </li>
-                            <li class="menu-item">
-                                <a href="#" class="footer-link">Offer </a>
-                            </li>
-                            <li class="menu-item">
-                                <a href="#" class="footer-link">Services</a>
-                            </li>
-                            <li class="menu-item">
-                                <a href="#" class="footer-link">Conatct Us</a>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-                <div class="col-md-2">
-                    <div class="footer-menu">
-                        <h6 class="text-uppercase fw-bold text-white mb-4">About</h6>
-                        <ul class="menu-list list-unstyled">
-                            <li class="menu-item">
-                                <a href="#" class="footer-link">How It Work</a>
-                            </li>
-                            <li class="menu-item">
-                                <a href="#" class="footer-link">Our Packages</a>
-                            </li>
-                            <li class="menu-item">
-                                <a href="#" class="footer-link">promotions</a>
-                            </li>
-                            <li class="menu-item">
-                                <a href="#" class="footer-link">refer a friend</a>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-                <div class="col-md-2">
-                    <div class="footer-menu">
-                        <h6 class="text-uppercase fw-bold text-white mb-4">Help Center</h6>
-                        <ul class="menu-list list-unstyled">
-                            <li class="menu-item">
-                                <a href="#" class="footer-link">Payments</a>
-                            </li>
-                            <li class="menu-item">
-                                <a href="#" class="footer-link">Shipping</a>
-                            </li>
-                            <li class="menu-item">
-                                <a href="#" class="footer-link">Product returns </a>
-                            </li>
-                            <li class="menu-item">
-                                <a href="#" class="footer-link">FAQs</a>
-                            </li>
-                            <li class="menu-item">
-                                <a href="#" class="footer-link">Checkout</a>
-                            </li>
-                            <li class="menu-item">
-                                <a href="#" class="footer-link">other Issues</a>
+                                <a href="{{ route('pelanggan.katalog') }}" class="footer-link">Belanja</a>
                             </li>
                         </ul>
                     </div>
@@ -819,7 +613,7 @@
         <div class="container padding-medium pt-3">
             <div class="row mt-3">
                 <div class="col-md-6 copyright">
-                    <p class="secondary-font">© 2023 UNICLUB. All rights reserved.</p>
+                    <p class="secondary-font">© 2026 JOYMAKER KAOS POLOS. All rights reserved.</p>
                 </div>
                 <div class="col-md-6 text-md-end">
                     <p class="secondary-font">Free HTML Template by <a href="https://templatesjungle.com/"
